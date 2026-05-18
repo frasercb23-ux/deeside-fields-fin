@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deeside Fields & Fin | Carp Fishing & Clay Pigeon Shooting, Royal Deeside</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:    #c9a84c;
+      --gold-lt: #e8c97a;
+      --dark:    #0f0f0c;
+      --forest:  #1e2b1f;
+      --cream:   #f5f0e8;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Raleway', sans-serif; background: var(--dark); color: var(--cream); overflow-x: hidden; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 3rem;
+      background: linear-gradient(to bottom, rgba(10,10,8,.9) 0%, transparent 100%);
+      transition: background .5s, padding .4s;
+    }
+    nav.solid { background: rgba(10,10,8,.97); padding: 1rem 3rem; }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; font-weight: 600; letter-spacing: .1em;
+      color: var(--gold); text-decoration: none; white-space: nowrap;
+    }
+    .nav-logo span { color: var(--cream); font-weight: 300; }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; align-items: center; }
+    .nav-links a {
+      color: var(--cream); text-decoration: none;
+      font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+      font-weight: 500; opacity: .8; transition: opacity .2s, color .2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+    .nav-book {
+      background: var(--gold); color: var(--dark) !important;
+      padding: .55rem 1.5rem; opacity: 1 !important;
+      letter-spacing: .15em !important;
+    }
+    .nav-book:hover { background: var(--gold-lt) !important; }
+    .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; z-index: 201; }
+    .hamburger span { display: block; width: 26px; height: 1.5px; background: var(--cream); transition: .3s; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; height: 100vh; min-height: 700px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-img {
+      position: absolute; inset: 0;
+      background: url('Gemini_Generated_Image_958qjm958qjm958q.png') center 30% / cover no-repeat;
+      transform: scale(1.08);
+      animation: heroZoom 18s ease-out forwards;
+    }
+    @keyframes heroZoom { to { transform: scale(1); } }
+    .hero-vignette {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(10,10,8,.55) 0%, transparent 25%, transparent 55%, rgba(10,10,8,.85) 85%, rgba(10,10,8,1) 100%),
+        linear-gradient(to right, rgba(10,10,8,.2), transparent 40%, transparent 60%, rgba(10,10,8,.2));
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; padding: 2rem;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .hero-eyebrow {
+      font-size: .68rem; letter-spacing: .42em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 2rem; font-weight: 600;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: ''; display: block; width: 40px; height: 1px; background: var(--gold); opacity: .6;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4rem, 10vw, 8.5rem);
+      font-weight: 300; line-height: .95;
+      color: var(--cream); letter-spacing: -.01em;
+      margin-bottom: .4rem;
+    }
+    .hero-title em {
+      font-style: italic; color: var(--gold);
+      display: block; font-size: .85em;
+    }
+    .hero-rule {
+      width: 60px; height: 1px; background: var(--gold); opacity: .6;
+      margin: 2rem auto;
+    }
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 300; font-style: italic;
+      color: rgba(245,240,232,.8); margin-bottom: 3rem; letter-spacing: .04em;
+    }
+    .hero-btns { display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center; }
+    .btn-gold {
+      background: var(--gold); color: var(--dark);
+      padding: 1rem 2.8rem; text-decoration: none;
+      font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; font-weight: 700;
+      transition: background .25s, transform .2s;
+    }
+    .btn-gold:hover { background: var(--gold-lt); transform: translateY(-2px); }
+    .btn-ghost {
+      border: 1px solid rgba(245,240,232,.35); color: var(--cream);
+      padding: 1rem 2.8rem; text-decoration: none;
+      font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; font-weight: 400;
+      transition: border-color .25s, color .25s, transform .2s; backdrop-filter: blur(4px);
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      z-index: 3; display: flex; flex-direction: column; align-items: center; gap: .6rem;
+      color: rgba(245,240,232,.35); font-size: .6rem; letter-spacing: .3em; text-transform: uppercase;
+    }
+    .hero-scroll-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, rgba(201,168,76,0), rgba(201,168,76,.7));
+      animation: scrollPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes scrollPulse { 0%,100%{opacity:.3;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(1.15)} }
+
+    /* ── INTRO STRIP ── */
+    .intro-strip {
+      padding: 7rem 2rem 6rem;
+      text-align: center;
+    }
+    .intro-strip .eyebrow {
+      font-size: .68rem; letter-spacing: .4em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.4rem; font-weight: 600;
+    }
+    .intro-strip h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      font-weight: 300; line-height: 1.2; color: var(--cream);
+      max-width: 800px; margin: 0 auto 2rem;
+    }
+    .intro-strip h2 em { font-style: italic; color: var(--gold-lt); }
+    .intro-strip p {
+      font-size: 1rem; line-height: 1.9; color: rgba(245,240,232,.65);
+      max-width: 640px; margin: 0 auto;
+    }
+
+    /* ── FULL-BLEED PHOTO PANEL ── */
+    .photo-panel {
+      position: relative; height: 90vh; min-height: 600px;
+      overflow: hidden; display: flex; align-items: flex-end;
+    }
+    .photo-panel.right { align-items: flex-end; justify-content: flex-end; }
+    .photo-panel-img {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      transition: transform .8s ease;
+    }
+    .photo-panel:hover .photo-panel-img { transform: scale(1.03); }
+    .photo-panel-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(10,10,8,.85) 0%,
+        rgba(10,10,8,.4) 45%,
+        rgba(10,10,8,.1) 70%,
+        rgba(10,10,8,.05) 100%
+      );
+    }
+    .photo-panel.right .photo-panel-overlay {
+      background: linear-gradient(
+        -135deg,
+        rgba(10,10,8,.85) 0%,
+        rgba(10,10,8,.4) 45%,
+        rgba(10,10,8,.1) 70%,
+        rgba(10,10,8,.05) 100%
+      );
+    }
+    .photo-panel-content {
+      position: relative; z-index: 2;
+      padding: 4rem 5rem; max-width: 580px;
+    }
+    .photo-panel.right .photo-panel-content { text-align: right; }
+    .panel-tag {
+      display: inline-block; background: var(--gold); color: var(--dark);
+      font-size: .6rem; letter-spacing: .25em; text-transform: uppercase;
+      font-weight: 700; padding: .4rem 1rem; margin-bottom: 1.4rem;
+    }
+    .photo-panel-content h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      font-weight: 300; color: var(--cream); line-height: 1.05;
+      margin-bottom: 1.2rem;
+    }
+    .photo-panel-content h2 em { font-style: italic; color: var(--gold); }
+    .photo-panel-content p {
+      font-size: .95rem; line-height: 1.85;
+      color: rgba(245,240,232,.72); margin-bottom: 2rem;
+    }
+    .features-list {
+      list-style: none; display: flex; flex-direction: column; gap: .55rem;
+      margin-bottom: 2.2rem;
+    }
+    .features-list li {
+      font-size: .8rem; color: rgba(245,240,232,.65);
+      display: flex; align-items: center; gap: .8rem;
+    }
+    .photo-panel.right .features-list li { flex-direction: row-reverse; }
+    .features-list li::before {
+      content: ''; display: block; width: 20px; height: 1px;
+      background: var(--gold); flex-shrink: 0;
+    }
+
+    /* ── TRIO IMAGE BREAK ── */
+    .trio {
+      display: grid; grid-template-columns: 1.6fr 1fr 1fr;
+      height: 60vh; min-height: 380px; gap: 3px;
+    }
+    .trio-item { overflow: hidden; position: relative; }
+    .trio-item img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform .8s cubic-bezier(.25,.46,.45,.94);
+    }
+    .trio-item:hover img { transform: scale(1.07); }
+    .trio-item-label {
+      position: absolute; bottom: 1.5rem; left: 1.5rem;
+      font-size: .62rem; letter-spacing: .25em; text-transform: uppercase;
+      color: rgba(245,240,232,.6); font-weight: 600;
+      border-left: 2px solid var(--gold); padding-left: .7rem;
+    }
+
+    /* ── SUNDAY PARALLAX ── */
+    .sunday-parallax {
+      position: relative; min-height: 85vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .sunday-parallax-bg {
+      position: absolute; inset: -15%;
+      background: url('Gemini_Generated_Image_4487hf4487hf4487.png') center 20% / cover no-repeat;
+      filter: brightness(.45) saturate(.8);
+    }
+    .sunday-parallax-overlay {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at center, rgba(10,10,8,.2) 0%, rgba(10,10,8,.7) 100%),
+        linear-gradient(to bottom, rgba(10,10,8,.6), rgba(10,10,8,.3) 40%, rgba(10,10,8,.3) 60%, rgba(10,10,8,.6));
+    }
+    .sunday-content {
+      position: relative; z-index: 2;
+      text-align: center; padding: 5rem 2rem; max-width: 820px;
+    }
+    .sunday-pretitle {
+      font-size: .65rem; letter-spacing: .5em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem; font-weight: 700;
+    }
+    .sunday-content h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 300; color: var(--cream); line-height: 1;
+      margin-bottom: .5rem;
+    }
+    .sunday-content h2 strong { font-weight: 600; color: var(--gold); }
+    .sunday-content h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      font-weight: 300; font-style: italic; color: rgba(245,240,232,.7);
+      margin-bottom: 2.5rem;
+    }
+    .sunday-content p {
+      font-size: 1rem; line-height: 1.85; color: rgba(245,240,232,.68);
+      margin-bottom: 3rem; max-width: 640px; margin-left: auto; margin-right: auto;
+    }
+    .tag-row {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: .7rem; margin-bottom: 3rem;
+    }
+    .tag {
+      border: 1px solid rgba(201,168,76,.4); color: rgba(201,168,76,.9);
+      padding: .5rem 1.3rem; font-size: .68rem; letter-spacing: .18em; text-transform: uppercase;
+      backdrop-filter: blur(6px); background: rgba(10,10,8,.2);
+    }
+
+    /* ── HEN & STAG ── */
+    .henstag-split {
+      display: grid; grid-template-columns: 1fr 1fr; min-height: 80vh;
+    }
+    .henstag-photo {
+      position: relative; overflow: hidden;
+    }
+    .henstag-photo img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 1s ease;
+    }
+    .henstag-split:hover .henstag-photo img { transform: scale(1.04); }
+    .henstag-photo-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, transparent 60%, rgba(10,10,8,.6));
+    }
+    .henstag-text {
+      background: var(--forest); padding: 5rem 4rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .henstag-text .eyebrow {
+      font-size: .65rem; letter-spacing: .38em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem; font-weight: 600;
+    }
+    .henstag-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 300; color: var(--cream); margin-bottom: 1.2rem; line-height: 1.1;
+    }
+    .henstag-text h2 em { font-style: italic; color: var(--gold); }
+    .henstag-text p {
+      font-size: .93rem; line-height: 1.85;
+      color: rgba(245,240,232,.66); margin-bottom: 2.5rem;
+    }
+    .packages-mini {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2.5rem;
+    }
+    .pkg {
+      border: 1px solid rgba(201,168,76,.2);
+      padding: 1.5rem; background: rgba(255,255,255,.04);
+      transition: border-color .3s, background .3s;
+    }
+    .pkg:hover { border-color: rgba(201,168,76,.5); background: rgba(255,255,255,.07); }
+    .pkg h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; color: var(--gold); margin-bottom: .3rem;
+    }
+    .pkg p { font-size: .78rem; color: rgba(245,240,232,.55); line-height: 1.5; margin: 0; }
+
+    /* ── SECOND PHOTO PAIR ── */
+    .photo-pair {
+      display: grid; grid-template-columns: 1fr 1fr;
+      height: 70vh; min-height: 420px; gap: 3px;
+    }
+    .photo-pair-item { overflow: hidden; position: relative; }
+    .photo-pair-item img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform .9s ease;
+    }
+    .photo-pair-item:hover img { transform: scale(1.06); }
+    .photo-pair-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,10,8,.75) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .photo-pair-label {
+      position: absolute; bottom: 2rem; left: 2rem; right: 2rem;
+      z-index: 2;
+    }
+    .photo-pair-label h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 2.5vw, 2.2rem); font-weight: 300;
+      color: var(--cream); margin-bottom: .3rem;
+    }
+    .photo-pair-label p { font-size: .78rem; color: rgba(245,240,232,.6); }
+
+    /* ── BOOKING ── */
+    .booking-section {
+      position: relative; overflow: hidden;
+    }
+    .booking-bg {
+      position: absolute; inset: 0;
+      background: url('Gemini_Generated_Image_mogsf3mogsf3mogs.png') center 25% / cover no-repeat;
+      filter: brightness(.22) saturate(.6);
+    }
+    .booking-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(10,10,8,.3), rgba(10,10,8,.65));
+    }
+    .booking-inner {
+      position: relative; z-index: 2;
+      max-width: 780px; margin: 0 auto;
+      padding: 7rem 2rem;
+      text-align: center;
+    }
+    .booking-inner .eyebrow {
+      font-size: .65rem; letter-spacing: .4em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem; font-weight: 600;
+    }
+    .booking-inner h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 300;
+      color: var(--cream); margin-bottom: 1rem;
+    }
+    .booking-inner h2 em { font-style: italic; color: var(--gold); }
+    .booking-inner > p {
+      font-size: .95rem; line-height: 1.8; color: rgba(245,240,232,.65);
+      margin-bottom: 3rem;
+    }
+    .booking-form {
+      display: grid; grid-template-columns: 1fr 1fr; gap: .9rem;
+      text-align: left;
+    }
+    .fg { display: flex; flex-direction: column; gap: .35rem; }
+    .fg.full { grid-column: span 2; }
+    .fg label {
+      font-size: .65rem; letter-spacing: .22em; text-transform: uppercase;
+      color: rgba(245,240,232,.45); font-weight: 600;
+    }
+    .fg input, .fg select, .fg textarea {
+      background: rgba(245,240,232,.06); backdrop-filter: blur(8px);
+      border: 1px solid rgba(201,168,76,.2); color: var(--cream);
+      padding: .85rem 1rem; font-family: 'Raleway', sans-serif; font-size: .88rem;
+      outline: none; transition: border-color .25s, background .25s;
+      -webkit-appearance: none; appearance: none;
+    }
+    .fg input::placeholder, .fg textarea::placeholder { color: rgba(245,240,232,.25); }
+    .fg input:focus, .fg select:focus, .fg textarea:focus {
+      border-color: var(--gold); background: rgba(245,240,232,.09);
+    }
+    .fg select option { background: #1a1a14; }
+    .fg textarea { resize: vertical; min-height: 100px; }
+    .form-submit { grid-column: span 2; text-align: center; margin-top: .6rem; }
+    .form-submit button {
+      background: var(--gold); color: var(--dark);
+      border: none; padding: 1.1rem 4rem; cursor: pointer;
+      font-family: 'Raleway', sans-serif;
+      font-size: .78rem; letter-spacing: .25em; text-transform: uppercase; font-weight: 700;
+      transition: background .2s, transform .2s;
+    }
+    .form-submit button:hover { background: var(--gold-lt); transform: translateY(-2px); }
+
+    /* ── LOCATION ── */
+    .location {
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 520px;
+    }
+    .location-text {
+      background: var(--forest); padding: 6rem 4rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .location-text .eyebrow {
+      font-size: .65rem; letter-spacing: .38em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem; font-weight: 600;
+    }
+    .location-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 300;
+      color: var(--cream); margin-bottom: 1.4rem;
+    }
+    .location-text h2 em { color: var(--gold); font-style: italic; }
+    .location-text p {
+      font-size: .9rem; line-height: 1.85; color: rgba(245,240,232,.65); margin-bottom: .8rem;
+    }
+    .info-rows { display: flex; flex-direction: column; gap: .9rem; margin-top: 1.8rem; }
+    .info-row {
+      display: flex; align-items: flex-start; gap: 1rem;
+      font-size: .85rem; color: rgba(245,240,232,.6);
+    }
+    .info-icon {
+      width: 32px; height: 32px; flex-shrink: 0;
+      border: 1px solid rgba(201,168,76,.3); background: rgba(201,168,76,.08);
+      display: flex; align-items: center; justify-content: center; font-size: .9rem;
+    }
+    .info-row strong { display: block; color: var(--cream); font-size: .78rem; letter-spacing: .06em; margin-bottom: .1rem; }
+    .location-map { overflow: hidden; }
+    .location-map iframe {
+      width: 100%; height: 100%; border: none; display: block;
+      filter: grayscale(.5) brightness(.7) contrast(1.1);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark); border-top: 1px solid rgba(201,168,76,.1);
+      padding: 4rem 2rem 2.5rem; text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; font-weight: 600; color: var(--gold); letter-spacing: .08em;
+    }
+    .footer-logo span { color: rgba(245,240,232,.5); font-weight: 300; }
+    .footer-tagline { font-size: .75rem; color: rgba(245,240,232,.3); letter-spacing: .15em; margin-top: .3rem; }
+    .footer-nav {
+      display: flex; justify-content: center; gap: 2.2rem; list-style: none;
+      margin: 2rem 0; flex-wrap: wrap;
+    }
+    .footer-nav a {
+      color: rgba(245,240,232,.4); text-decoration: none;
+      font-size: .68rem; letter-spacing: .18em; text-transform: uppercase;
+      transition: color .2s;
+    }
+    .footer-nav a:hover { color: var(--gold); }
+    .footer-socials { display: flex; justify-content: center; gap: .8rem; margin: 1.5rem 0; }
+    .footer-socials a {
+      width: 36px; height: 36px; border: 1px solid rgba(201,168,76,.25);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); text-decoration: none; font-size: .8rem;
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      transition: background .2s, border-color .2s;
+    }
+    .footer-socials a:hover { background: rgba(201,168,76,.12); border-color: var(--gold); }
+    .footer-copy { font-size: .7rem; color: rgba(245,240,232,.2); margin-top: 2rem; letter-spacing: .1em; }
+
+    /* ── DIVIDER ORNAMENT ── */
+    .ornament {
+      display: flex; align-items: center; justify-content: center;
+      gap: 1rem; padding: 1rem 0;
+    }
+    .ornament::before, .ornament::after {
+      content: ''; flex: 1; max-width: 120px; height: 1px;
+      background: linear-gradient(to right, transparent, rgba(201,168,76,.4));
+    }
+    .ornament::after { background: linear-gradient(to left, transparent, rgba(201,168,76,.4)); }
+    .ornament-diamond {
+      width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg);
+    }
+
+    /* ── FADE ANIMATIONS ── */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal-left {
+      opacity: 0; transform: translateX(-28px);
+      transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1);
+    }
+    .reveal-left.in { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0; transform: translateX(28px);
+      transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1);
+    }
+    .reveal-right.in { opacity: 1; transform: translateX(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      nav { padding: 1.2rem 1.5rem; }
+      nav.solid { padding: .9rem 1.5rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex; flex-direction: column; gap: 1.4rem;
+        position: fixed; inset: 0; background: rgba(10,10,8,.98);
+        align-items: center; justify-content: center; z-index: 200;
+        backdrop-filter: blur(12px);
+      }
+      .nav-links.open a { font-size: 1rem; opacity: 1; }
+      .photo-panel { height: 75vh; }
+      .photo-panel-content { padding: 2.5rem; max-width: 100%; }
+      .trio { grid-template-columns: 1fr; height: auto; }
+      .trio-item { height: 50vw; min-height: 220px; }
+      .henstag-split { grid-template-columns: 1fr; }
+      .henstag-photo { height: 55vw; min-height: 280px; }
+      .henstag-text { padding: 3.5rem 2rem; }
+      .packages-mini { grid-template-columns: 1fr 1fr; }
+      .photo-pair { grid-template-columns: 1fr; height: auto; }
+      .photo-pair-item { height: 55vw; min-height: 260px; }
+      .location { grid-template-columns: 1fr; }
+      .location-map { height: 380px; }
+      .booking-form { grid-template-columns: 1fr; }
+      .fg.full, .form-submit { grid-column: span 1; }
+    }
+    @media (max-width: 600px) {
+      .hero-title { font-size: clamp(3rem, 14vw, 5rem); }
+      .photo-panel { height: 88vh; }
+      .packages-mini { grid-template-columns: 1fr; }
+      .hero-btns { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Deeside <span>Fields &amp; Fin</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#fishing">Fishing</a></li>
+    <li><a href="#shooting">Shooting</a></li>
+    <li><a href="#sundays">Clay Sundays</a></li>
+    <li><a href="#hensstags">Hen &amp; Stag</a></li>
+    <li><a href="#location">Find Us</a></li>
+    <li><a href="#book" class="nav-book">Book Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Royal Deeside · Banchory · Scotland</p>
+    <h1 class="hero-title">
+      Deeside
+      <em>Fields &amp; Fin</em>
+    </h1>
+    <div class="hero-rule"></div>
+    <p class="hero-subtitle">Carp Fishing &amp; Clay Pigeon Shooting<br/>in the heart of the Scottish Highlands</p>
+    <div class="hero-btns">
+      <a href="#book" class="btn-gold">Book an Experience</a>
+      <a href="#fishing" class="btn-ghost">Discover More</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- INTRO STRIP -->
+<section class="intro-strip">
+  <p class="eyebrow reveal">Welcome to Deeside Fields &amp; Fin</p>
+  <div class="ornament reveal"><div class="ornament-diamond"></div></div>
+  <h2 class="reveal">Where <em>Scotland's wild beauty</em> meets<br/>two of her finest country pursuits</h2>
+  <p class="reveal" style="margin-top:1.5rem">
+    Nestled among the ancient pines and glittering lochs of Royal Deeside, we offer carp fishing
+    on stunning private waters and exhilarating clay pigeon shooting with expert instruction —
+    all against one of Scotland's most dramatic Highland backdrops.
+  </p>
+</section>
+
+<!-- CARP FISHING PANEL -->
+<section class="photo-panel" id="fishing">
+  <div class="photo-panel-img" style="background-image:url('Gemini_Generated_Image_958qjm958qjm958q.png'); background-position: center 35%;"></div>
+  <div class="photo-panel-overlay"></div>
+  <div class="photo-panel-content reveal-left">
+    <span class="panel-tag">Carp Fishing</span>
+    <h2>Cast into<br/><em>Royal Deeside</em></h2>
+    <p>
+      Fish for impressive carp on our private stocked waters, with ancient Caledonian forest
+      and misty Highland hills as your backdrop. Sessions are tailored to all abilities —
+      from first-time anglers to seasoned rods.
+    </p>
+    <ul class="features-list">
+      <li>All tackle &amp; bait provided — or bring your own</li>
+      <li>Half-day &amp; full-day sessions available</li>
+      <li>Expert guidance always on site</li>
+      <li>Catch &amp; release — sustainable Highland fishing</li>
+      <li>Private swims bookable for groups</li>
+    </ul>
+    <a href="#book" class="btn-gold">Book Fishing</a>
+  </div>
+</section>
+
+<!-- PHOTO TRIO -->
+<div class="trio">
+  <div class="trio-item">
+    <img src="Gemini_Generated_Image_958qjm958qjm958q.png" alt="Misty lochside morning at Deeside Fields and Fin with carp fishing rods" />
+    <span class="trio-item-label">Lochside at Dawn</span>
+  </div>
+  <div class="trio-item">
+    <img src="Gemini_Generated_Image_4487hf4487hf4487.png" alt="Carp fishing at Banchory, Royal Deeside" style="object-position: center 20%;" />
+    <span class="trio-item-label">Carp Waters</span>
+  </div>
+  <div class="trio-item">
+    <img src="Gemini_Generated_Image_mogsf3mogsf3mogs.png" alt="Banchory Deeside clay pigeon shooting" style="object-position: center 15%;" />
+    <span class="trio-item-label">The Grounds</span>
+  </div>
+</div>
+
+<!-- CLAY PIGEON PANEL -->
+<section class="photo-panel right" id="shooting">
+  <div class="photo-panel-img" style="background-image:url('Gemini_Generated_Image_4487hf4487hf4487.png'); background-position: center 20%;"></div>
+  <div class="photo-panel-overlay"></div>
+  <div class="photo-panel-content reveal-right" style="text-align:right">
+    <span class="panel-tag">Clay Pigeon Shooting</span>
+    <h2>Hit the<br/><em>Highland Skies</em></h2>
+    <p>
+      There's nothing quite like the crack of a shotgun across an open Highland glen.
+      Our fully qualified instructors will have you hitting clays whether it's your first
+      time or your hundredth. All equipment provided — just turn up and shoot.
+    </p>
+    <ul class="features-list" style="align-items:flex-end">
+      <li>All guns &amp; cartridges supplied</li>
+      <li>Qualified RFD instructors throughout</li>
+      <li>Beginners through to experienced shots</li>
+      <li>Group &amp; competitive formats available</li>
+      <li>Open every Sunday — walk-ins welcome</li>
+    </ul>
+    <div style="text-align:right">
+      <a href="#book" class="btn-gold">Book Shooting</a>
+    </div>
+  </div>
+</section>
+
+<!-- SUNDAY PARALLAX -->
+<section class="sunday-parallax" id="sundays">
+  <div class="sunday-parallax-bg"></div>
+  <div class="sunday-parallax-overlay"></div>
+  <div class="sunday-content reveal">
+    <p class="sunday-pretitle">Every Single Week</p>
+    <h2><strong>Clay Pigeon</strong></h2>
+    <h3>Sundays at Deeside Fields &amp; Fin</h3>
+    <div class="ornament" style="margin-bottom:2rem"><div class="ornament-diamond"></div></div>
+    <p>
+      Every Sunday we open the shooting grounds for our legendary Clay Pigeon sessions.
+      A brilliant morning or afternoon — expert instruction, fresh Highland air, and
+      the satisfaction of hitting your first clay. No experience needed.
+      Walk-ins always welcome, but booking ahead is advised to secure your slot.
+    </p>
+    <div class="tag-row">
+      <span class="tag">All abilities</span>
+      <span class="tag">Equipment provided</span>
+      <span class="tag">Instructor led</span>
+      <span class="tag">Groups welcome</span>
+      <span class="tag">Walk-ins welcome</span>
+      <span class="tag">All year round</span>
+    </div>
+    <a href="#book" class="btn-gold">Book a Sunday Slot</a>
+  </div>
+</section>
+
+<!-- HEN & STAG -->
+<section id="hensstags">
+  <div class="henstag-split">
+    <div class="henstag-photo reveal-left">
+      <img src="Gemini_Generated_Image_958qjm958qjm958q.png" alt="Perfect backdrop for hen and stag weekends at Royal Deeside" style="object-position: center 40%;" />
+      <div class="henstag-photo-overlay"></div>
+    </div>
+    <div class="henstag-text reveal-right">
+      <p class="eyebrow">Group Experiences</p>
+      <h2>The Perfect <em>Hen &amp; Stag</em><br/>Activity Weekend</h2>
+      <p>
+        Ditch the ordinary and bring your group to Royal Deeside for something
+        they'll talk about forever. Friendly competition, fresh Highland air,
+        and one of Scotland's most dramatic landscapes as your backdrop.
+      </p>
+      <div class="packages-mini">
+        <div class="pkg">
+          <h4>Hen Party</h4>
+          <p>Prosecco welcome · shooting · fishing · lochside picnic</p>
+        </div>
+        <div class="pkg">
+          <h4>Stag Do</h4>
+          <p>Clay competition · carp session · trophy for top shot</p>
+        </div>
+        <div class="pkg">
+          <h4>Full Day</h4>
+          <p>Fishing morning + shooting afternoon + BBQ option</p>
+        </div>
+        <div class="pkg">
+          <h4>Bespoke</h4>
+          <p>Corporate, birthdays, any group — built around you</p>
+        </div>
+      </div>
+      <a href="#book" class="btn-gold">Plan Your Group Day</a>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO PAIR BREAK -->
+<div class="photo-pair">
+  <div class="photo-pair-item">
+    <img src="Gemini_Generated_Image_mogsf3mogsf3mogs.png" alt="Carp fishing on stunning Royal Deeside waters" style="object-position: center 15%;" />
+    <div class="photo-pair-overlay"></div>
+    <div class="photo-pair-label">
+      <h3>Carp Fishing</h3>
+      <p>Private stocked waters · all levels welcome</p>
+    </div>
+  </div>
+  <div class="photo-pair-item">
+    <img src="Gemini_Generated_Image_958qjm958qjm958q.png" alt="Clay pigeon shooting in the Scottish Highlands" style="object-position: center 25%;" />
+    <div class="photo-pair-overlay"></div>
+    <div class="photo-pair-label">
+      <h3>Clay Pigeon Shooting</h3>
+      <p>Every Sunday · qualified instruction · all gear provided</p>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING -->
+<section class="booking-section" id="book">
+  <div class="booking-bg"></div>
+  <div class="booking-overlay"></div>
+  <div class="booking-inner">
+    <p class="eyebrow reveal">Reservations</p>
+    <div class="ornament reveal"><div class="ornament-diamond"></div></div>
+    <h2 class="reveal">Book Your <em>Deeside</em> Experience</h2>
+    <p class="reveal">
+      Fill in the form below and we'll be in touch to confirm your booking.
+      Group days, bespoke packages, and corporate enquiries always welcome.
+    </p>
+    <form class="booking-form reveal" onsubmit="handleSubmit(event)">
+      <div class="fg">
+        <label>First Name</label>
+        <input type="text" placeholder="First name" required />
+      </div>
+      <div class="fg">
+        <label>Last Name</label>
+        <input type="text" placeholder="Last name" required />
+      </div>
+      <div class="fg">
+        <label>Email</label>
+        <input type="email" placeholder="your@email.com" required />
+      </div>
+      <div class="fg">
+        <label>Phone</label>
+        <input type="tel" placeholder="+44 7700 000 000" />
+      </div>
+      <div class="fg">
+        <label>Activity</label>
+        <select>
+          <option value="">Select activity...</option>
+          <option>Carp Fishing</option>
+          <option>Clay Pigeon Shooting (Sunday)</option>
+          <option>Combined Day — Fishing + Shooting</option>
+          <option>Hen Party Package</option>
+          <option>Stag Party Package</option>
+          <option>Corporate / Group Booking</option>
+          <option>Bespoke — Please Contact Me</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Group Size</label>
+        <select>
+          <option value="">Number of guests...</option>
+          <option>Just me (1)</option>
+          <option>2–3</option>
+          <option>4–8</option>
+          <option>9–15</option>
+          <option>16–25</option>
+          <option>25+</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Preferred Date</label>
+        <input type="date" />
+      </div>
+      <div class="fg">
+        <label>Preferred Session</label>
+        <select>
+          <option value="">Choose time...</option>
+          <option>Morning (from 8am)</option>
+          <option>Afternoon (from 1pm)</option>
+          <option>Full Day</option>
+          <option>Flexible</option>
+        </select>
+      </div>
+      <div class="fg full">
+        <label>Tell us about your visit</label>
+        <textarea placeholder="Any special requirements, occasion details, or questions..."></textarea>
+      </div>
+      <div class="form-submit">
+        <button type="submit">Send Enquiry →</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location" id="location">
+  <div class="location-text reveal-left">
+    <p class="eyebrow">Find Us</p>
+    <h2>In the heart of<br/><em>Royal Deeside</em></h2>
+    <p>
+      Located near Banchory, Aberdeenshire — the same Royal Deeside beloved by the
+      Royal Family, renowned for its dramatic Highland scenery, dark skies, and abundant wildlife.
+    </p>
+    <p>30 minutes from Aberdeen, ample on-site parking.</p>
+    <div class="info-rows">
+      <div class="info-row">
+        <div class="info-icon">📍</div>
+        <div><strong>Location</strong>Banchory, Royal Deeside, Aberdeenshire</div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🕐</div>
+        <div><strong>Clay Sundays</strong>Every Sunday · all year round · from 9am</div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🎣</div>
+        <div><strong>Fishing Sessions</strong>By appointment · half-day &amp; full-day</div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🚗</div>
+        <div><strong>Getting Here</strong>30 min from Aberdeen via A93 · free parking</div>
+      </div>
+    </div>
+  </div>
+  <div class="location-map">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d44126.26!2d-2.5!3d57.05!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4884220b6d51f485%3A0x4dc0c1f1e5c1b8a0!2sBanchory%2C%20UK!5e0!3m2!1sen!2suk!4v1"
+      allowfullscreen loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Deeside <span>Fields &amp; Fin</span></div>
+  <p class="footer-tagline">Carp Fishing &amp; Clay Pigeon Shooting · Royal Deeside, Banchory · Scotland</p>
+  <ul class="footer-nav">
+    <li><a href="#fishing">Carp Fishing</a></li>
+    <li><a href="#shooting">Clay Shooting</a></li>
+    <li><a href="#sundays">Clay Sundays</a></li>
+    <li><a href="#hensstags">Hen &amp; Stag</a></li>
+    <li><a href="#location">Find Us</a></li>
+    <li><a href="#book">Book Now</a></li>
+  </ul>
+  <div class="footer-socials">
+    <a href="#" title="Facebook">f</a>
+    <a href="#" title="Instagram"><em>ig</em></a>
+    <a href="#" title="TikTok">tt</a>
+  </div>
+  <p class="footer-copy">© 2026 Deeside Fields &amp; Fin. All rights reserved.</p>
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('solid', window.scrollY > 80);
+  }, { passive: true });
+
+  function toggleNav() {
+    const nl = document.getElementById('navLinks');
+    nl.classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  const sundayBg = document.querySelector('.sunday-parallax-bg');
+  if (sundayBg) {
+    window.addEventListener('scroll', () => {
+      const section = sundayBg.closest('section');
+      const rect = section.getBoundingClientRect();
+      const pct = (rect.top / window.innerHeight);
+      sundayBg.style.transform = `translateY(${pct * 30}px)`;
+    }, { passive: true });
+  }
+
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in'), 60);
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  document.querySelectorAll('.packages-mini, .tag-row, .info-rows').forEach(parent => {
+    const kids = parent.querySelectorAll('.pkg, .tag, .info-row');
+    kids.forEach((k, i) => { k.style.transitionDelay = (i * 80) + 'ms'; });
+  });
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = 'Enquiry Sent ✓';
+    btn.style.background = '#3a5c3e';
+    btn.style.color = '#f5f0e8';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Send Enquiry →';
+      btn.style.cssText = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 4500);
+  }
+</script>
+
+</body>
+</html>
